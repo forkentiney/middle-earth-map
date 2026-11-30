@@ -1,7 +1,43 @@
 <!DOCTYPE html>
 <html>
-	<head></head>
+	<head>
+		<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Middle Earth Map</title>
+		<link rel="icon" href="" type="image/svg">
+		<link rel="stylesheet" href="/reset.css">
+		<link rel="stylesheet" href="/styles.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css" integrity="sha256-LJzbbQFquR1Trwrwy++9x2Pl6ipfBZUR8Da0GGJ8Wfo=" crossorigin="anonymous">
+		<script type="importmap">
+			{
+				"imports": {
+					"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js"
+				},
+				"integrity": {
+					"https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js": "sha256-wtAeAyJwpxq8jkj3LfBxdh3sPS3xw9kViJv+AtdXLDE="
+				}
+			}
+		</script>
+	</head>
 	<body>
-		<h1>Hello world!</h1>
+		<div id="map" style="height: 100vh; width: 100vw;"></div>
+		<script type="module">
+			import { LeafletMap, TileLayer } from 'leaflet';
+
+			const map = new LeafletMap('map', {crs: SimpleCRS}).setView([0, 0], 0);
+			const bounds = [[0, 0], [1000, 1000]];
+			const image = new ImageOverlay('/mapome.svg', bounds).addTo(map);
+			
+			map.fitBounds(bounds);
+			
+			const marker = new LatLng([0, 0], {
+				draggable: true,
+			}).addTo(map);
+			
+			marker.bindPopup('LatLng Marker').openPopup();
+			marker.on('dragend', function(e) {
+				marker.getPopup().setContent(marker.getLatLng().toString()).openOn(map);
+			});
+		</script>
 	</body>
 </html>
